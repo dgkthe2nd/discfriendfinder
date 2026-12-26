@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Disc Friend Finder</title>
+<meta name="description" content="Find disc golf courses, clubs, events and players near you.">
+<meta property="og:title" content="Disc Friend Finder">
+<meta property="og:description" content="Find disc golf courses, clubs, events and players near you.">
+<meta name="theme-color" content="#101a4a">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101a4a;color:#fff;font:18px/1.5 Roboto,system-ui,sans-serif}
+svg{display:block;width:100%;height:auto}
+#top{position:relative}
+#face{position:absolute;left:36.84%;top:12.07%;width:26.32%;border-radius:50%}
+#home{text-align:center}
+.who{font-size:23px;line-height:1.2;font-weight:900;color:#ffd23f;margin:0;overflow-wrap:anywhere}
+a.big{display:block;text-align:left;text-decoration:none;color:#fff;border-radius:16px;padding:13px 18px;margin:0 0 12px;font-size:17px}
+a.big b{display:block;font-size:23px;line-height:1.3}
+#open{background:#c74a0a}
+#not{background:#1456c8}
+main{max-width:560px;margin:auto;padding-bottom:28px}
+.in{padding:20px 22px 0}
+h1{font-size:30px;line-height:1.15;margin:0 0 10px;font-weight:900}
+h2{font-size:21px;line-height:1.25;margin:26px 0 6px}
+p{margin:0 0 14px}
+ul{margin:0 0 14px;padding-left:22px}
+li{margin:5px 0}
+a{color:#bcd3ff}
+a.go,button{display:block;width:100%;min-height:58px;border-radius:13px;font:800 20px/1.2 Roboto,system-ui,sans-serif;text-align:center;cursor:pointer}
+a.go{background:#c74a0a;color:#fff;text-decoration:none;padding:17px 12px;margin:18px 0 14px}
+.code{text-align:left;display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.code b{flex:1;font-size:25px;letter-spacing:2px}
+button{width:auto;min-height:48px;padding:0 20px;font-size:17px;background:transparent;border:2px solid #8fb4ff;color:#dbe7ff}
+.note{background:#14295c;border-radius:12px;padding:13px 15px;margin:0 0 16px}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;border-top:1px solid #35508f;margin-top:22px;padding-top:8px}
+nav a{padding:10px 0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<div id="top">
+<svg viewBox="0 0 380 232" role="img" aria-label="A disc flying to a basket in a desert canyon at night">
+<rect width="380" height="232" fill="#101a4a"/><g fill="#fff"><circle cx="124" cy="81" r="1"/><circle cx="373" cy="105" r="1.3"/><circle cx="83" cy="27" r="1"/><circle cx="14" cy="106" r="1.6"/><circle cx="152" cy="19" r="1"/><circle cx="270" cy="141" r="1.3"/><circle cx="145" cy="48" r="1"/><circle cx="138" cy="58" r="1"/><circle cx="332" cy="70" r="1.3"/><circle cx="103" cy="46" r="1.3"/><circle cx="152" cy="99" r="1"/><circle cx="314" cy="90" r="1.6"/><circle cx="202" cy="133" r="1"/><circle cx="95" cy="67" r="1.3"/><circle cx="147" cy="26" r="1.6"/><circle cx="157" cy="5" r="1.3"/><circle cx="297" cy="83" r="1.6"/><circle cx="103" cy="109" r="1.3"/><circle cx="310" cy="77" r="1.3"/><circle cx="235" cy="45" r="1"/><circle cx="160" cy="70" r="1"/><circle cx="45" cy="15" r="1.3"/><circle cx="324" cy="75" r="1.6"/><circle cx="277" cy="124" r="1.6"/><circle cx="179" cy="41" r="1.6"/><circle cx="104" cy="21" r="1.3"/><circle cx="107" cy="116" r="1.3"/><circle cx="98" cy="95" r="1.3"/><circle cx="305" cy="86" r="1.6"/><circle cx="289" cy="54" r="1.3"/><circle cx="55" cy="19" r="1.6"/><circle cx="121" cy="75" r="1.6"/><circle cx="319" cy="64" r="1"/><circle cx="173" cy="49" r="1.3"/><circle cx="239" cy="10" r="1"/><circle cx="186" cy="25" r="1.3"/><circle cx="349" cy="87" r="1"/><circle cx="169" cy="77" r="1.3"/></g>
+<circle cx="190" cy="78" r="66" fill="#f4ecd0" opacity=".18"/><circle cx="190" cy="78" r="58" fill="#f4ecd0"/>
+<g id="logo" transform="translate(190 80) rotate(-14) scale(1.25)"><ellipse rx="34" ry="11" cy="4" fill="#9c3703"/><ellipse rx="34" ry="11" fill="#e8590c"/><ellipse rx="22" ry="6" cy="-1" fill="none" stroke="#ffc39d" stroke-width="2.5"/></g>
+<path d="M0 150L20 112H78L92 150H128L140 134H176L190 160H380V232H0Z" fill="#6b2f22"/><path d="M250 160L262 104H336L352 160Z" fill="#7d3827"/><path d="M0 178Q120 158 380 176V232H0Z" fill="#9a4a2c"/>
+<g stroke="#1f6b45" stroke-width="9" fill="none" stroke-linecap="round"><path d="M44 196V146M44 178H28V162M44 170H60V154"/><path d="M222 200V170M222 188H212V178" stroke-width="6"/></g>
+<path d="M70 206Q170 130 294 162" fill="none" stroke="#ff9a5c" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>
+<g transform="translate(170 161) rotate(-8) scale(.8)"><ellipse rx="34" ry="11" cy="4" fill="#9c3703"/><ellipse rx="34" ry="11" fill="#e8590c"/><ellipse rx="22" ry="6" cy="-1" fill="none" stroke="#ffc39d" stroke-width="2.5"/></g>
+<g transform="translate(318 176) scale(.72)" fill="none" stroke="#dfe7f5"><path d="M0-46V48" stroke-width="5"/><path d="M-26-40Q-20 4 0 8M-14-40Q-10 0 0 8M26-40Q20 4 0 8M14-40Q10 0 0 8" stroke-width="2"/><rect x="-28" y="-50" width="56" height="11" rx="3" fill="#ffd23f" stroke="none"/><path d="M-30 6H30L23 20H-23Z" fill="#dfe7f5"/></g>
+</svg><canvas id="face" width="300" height="300" hidden></canvas></div>
+<div class="in">
+
+<section id="home">
+<p class="who" id="who" hidden></p>
+<p id="course" hidden></p>
+<h1 id="title">Disc Friend Finder</h1>
+<p id="words">Find disc golf courses, clubs, events and players near you, in the US and Canada.</p>
+<p class="note" id="missing" hidden>The app isn't on this phone yet. See how to get it below.</p>
+<a class="big" id="open" hidden><b>Yes, open it</b><span id="yes"></span></a>
+<a class="big" id="not" href="#get" hidden><b>Not yet</b>See how to get it</a>
+<div class="code" id="codeRow" hidden><span>Code</span><b id="code"></b><button id="copy" type="button">Copy</button></div>
+<div id="get">
+<h2>How to get the app</h2>
+<p>Disc Friend Finder is for Android phones, for players 18 and older. It's still being tested, so it isn't in the Play Store. Ask the player who invited you how to get it.</p>
+<p id="after" hidden>Once you have it, sign up, then open this link again.</p>
+</div>
+</section>
+
+<section id="privacy" hidden>
+<h1>Privacy policy</h1>
+<p>Last changed December 25, 2026</p>
+<p>This policy is about the Disc Friend Finder app and this web page. Questions? Write to <a href="mailto:discfriendfinder@gmail.com">discfriendfinder@gmail.com</a>.</p>
+
+<h2>What we collect</h2>
+<ul>
+<li><b>Your account:</b> email address, username, date of birth, and a security question with its answer. Google's Firebase handles your password. We can't see it.</li>
+<li><b>Your profile:</b> what you choose to add, such as a picture, home area, favorite disc, and how you like to play.</li>
+<li><b>Your real name:</b> only if you add it. You need one to host or join an event that isn't hosted by a club.</li>
+<li><b>What you do in the app:</b> rounds and scores, friends and blocked players, clubs, events, player searches with their courses and times, and messages, photos and GIFs you send.</li>
+<li><b>Photos of courses</b> that you send in.</li>
+<li><b>Reports and warnings:</b> reports by or about you, what our team did about them, and when you accepted our rules and waiver.</li>
+</ul>
+
+<h2>Your location</h2>
+<p>If you allow it, the app uses your phone's location to show the courses and events nearest to you. That happens on your phone. We don't save your location, and other players don't see it. The courses you pick for a search or an event are saved, and other players can see them.</p>
+
+<h2>Who can see it</h2>
+<ul>
+<li><b>Other players</b> see your username, picture and profile. They also see your best scores on course leaderboards, and what you post, host or join. You choose who sees your shared rounds and stats.</li>
+<li><b>Invite links:</b> if you share your friend link, anyone who has it can see your username and picture on this page and add you. A club link shows the club's name and home course.</li>
+<li><b>Your real name</b> is hidden unless you choose to show it to everyone, friends, clubs, or friends and clubs. For an event that isn't hosted by a club, the host and the players on it see it too.</li>
+<li><b>Chats</b> are for the players in them. If a message is reported, our team sees the report and what was reported.</li>
+<li><b>Our team</b> sees your email address, real name, reports and warnings when they help you or review a report. Only our admins and the app's owner can look at your date of birth and security answer, to help you get back into your account. Each time they look is written down.</li>
+<li><b>The app's owner</b> runs the database, so they can technically reach everything stored in it, including chats.</li>
+</ul>
+<p>We don't sell your data, and the app has no ads.</p>
+
+<h2>Other companies the app uses</h2>
+<ul>
+<li><b>Google Firebase</b> stores accounts and app data. <b>Google Apps Script and Gmail</b> send some emails and help our team change or delete accounts.</li>
+<li><b>Web3Forms</b> passes reports, photo requests and similar notices to our team's email.</li>
+<li><b>GIPHY</b> gets the words you type when you search for a GIF.</li>
+<li><b>OpenStreetMap (Nominatim)</b> gets the city you search for, and course locations. <b>Zippopotam.us</b> gets the ZIP or postal code you search for.</li>
+<li><b>Open-Meteo and the National Weather Service</b> get a course's location, for its weather.</li>
+<li><b>DiscGolfAPI and Esri</b> supply course lists and satellite pictures.</li>
+<li><b>GitHub</b> hosts this web page.</li>
+</ul>
+<p>Like any website or app service, these companies can see your internet (IP) address when your phone connects to them. They have their own privacy policies.</p>
+<p>We may also share data when the law requires it, or to protect somebody's safety.</p>
+
+<h2>How long we keep it</h2>
+<p>We keep your data while you have an account. When you delete the account, your data is deleted as described under <a href="?p=delete">Delete my account</a>, which also lists what stays.</p>
+
+<h2>Your choices</h2>
+<ul>
+<li>Change your profile, your real name and who sees it at any time.</li>
+<li>Turn off location or notifications in your phone's settings.</li>
+<li>Block players, and leave chats and clubs.</li>
+<li>Ask us for a copy of your data, or to correct or delete it, by email.</li>
+</ul>
+
+<h2>Age</h2>
+<p>The app is only for people 18 and older. If you think somebody younger has an account, tell us and we'll look into it.</p>
+
+<h2>Security</h2>
+<p>Data is encrypted on its way to and from the app, and access rules limit who can read it. No system is perfectly safe, so use a password and a security answer that you don't use anywhere else.</p>
+
+<h2>Changes</h2>
+<p>When this policy changes, we'll put the new version here with its date.</p>
+</section>
+
+<section id="delete" hidden>
+<h1>Delete my account</h1>
+<h2>In the app</h2>
+<ol>
+<li>Tap your picture at the top, then Settings.</li>
+<li>Tap Delete account.</li>
+<li>Enter your password and the answer to your security question.</li>
+</ol>
+<p>Your account is deleted right away. This can't be undone.</p>
+<h2>Without the app</h2>
+<p>Send us an email from the address on your account, with your username. We may ask a question to make sure it's you. We delete the account within 30 days and write to you when it's done.</p>
+<a class="go" href="mailto:discfriendfinder@gmail.com?subject=Delete%20my%20account&amp;body=Please%20delete%20my%20Disc%20Friend%20Finder%20account.%0A%0AMy%20username%3A%20">Email us</a>
+<h2>What is deleted</h2>
+<p>Your profile, email address, real name, date of birth, security question and answer, friends, messages, photos, events you host, stats and leaderboard scores.</p>
+<h2>What stays</h2>
+<ul>
+<li>Scorecards you shared with other players stay for them. Your name on them becomes "Deleted player".</li>
+<li>Clubs and group chats go on without you.</li>
+<li>If you had warnings or suspensions, our team keeps that record and a scrambled form of your email address, so the record is still there if the same email signs up again.</li>
+<li>Reports and our team's log of its actions, which can include your username, stay.</li>
+</ul>
+<h2>When we can't delete an account</h2>
+<p>A suspended account can be deleted after the suspension ends. An account that was ever banned is kept, so that the ban keeps working.</p>
+</section>
+
+<section id="help" hidden>
+<h1>Help</h1>
+<h2>"Open in the app" does nothing</h2>
+<p>Some apps, like Facebook or Instagram, open links in their own browser. Open this page in Chrome and try again. For a club, you can also copy the code. In the app, open Social, then Clubs, tap New, and pick Join a club with a code.</p>
+<h2>The code doesn't work</h2>
+<p>Codes can run out, and a club can replace its code. Ask the club for a new one.</p>
+<h2>I can't open an event</h2>
+<p>It may be over, or only for friends of the host.</p>
+<h2>I can't log in</h2>
+<p>On the login page, use the forgot password link. If that doesn't help, write to us from the email address on your account.</p>
+<h2>Something else</h2>
+<p>Write to <a href="mailto:discfriendfinder@gmail.com">discfriendfinder@gmail.com</a>.</p>
+</section>
+
+<nav aria-label="More"><a href="./" id="back" hidden>Main page</a><a href="?p=privacy">Privacy policy</a><a href="?p=delete">Delete my account</a><a href="?p=help">Help</a></nav>
+</div>
+</main>
+<script>
+(function(){
+var q=new URLSearchParams(location.search),el=function(i){return document.getElementById(i)};
+var page=q.get('p');
+if(page==='privacy'||page==='delete'||page==='help'){
+  el('home').hidden=true;el('top').setAttribute('hidden','');el(page).hidden=false;el('back').hidden=false;
+  document.title=el(page).querySelector('h1').textContent+' - Disc Friend Finder';
+  return;
+}
+var event=q.get('e')||'',code='',kind='';
+var c=(q.get('c')||'').toUpperCase(),f=(q.get('f')||'').toUpperCase();
+if(/^[A-Z0-9]{8}$/.test(c)){kind='join';code=c}
+else if(/^[A-Z0-9]{8}$/.test(f)){kind='friend';code=f}
+else if(/^\d{13}_[A-Za-z0-9]{1,20}$/.test(event)){kind='event';code=event}
+if(!kind)return;
+var L={join:['Join the club on Disc Friend Finder','Your code goes in by itself','c'],friend:['Be friends on Disc Friend Finder','Add each other as friends','f'],event:['Play together on Disc Friend Finder','See when and where it is','e']}[kind];
+el('title').textContent=L[0];el('words').textContent='Do you have the app?';el('yes').textContent=L[1];
+el('after').hidden=false;el('not').hidden=false;
+if(kind==='join'){el('code').textContent=code;el('codeRow').hidden=false}
+if(q.get('x'))el('missing').hidden=false;
+if(/Android/i.test(navigator.userAgent)){
+  var home=location.origin+location.pathname+'?'+L[2]+'='+code+'&x=1';
+  el('open').href='intent://'+kind+'?'+L[2]+'='+code+'#Intent;scheme=discfriendfinder;S.browser_fallback_url='+encodeURIComponent(home)+';end';
+  el('open').hidden=false;
+}else{el('missing').textContent='Open this link on an Android phone that has the app.';el('missing').hidden=false}
+el('copy').onclick=function(){
+  var b=el('copy'),done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},2500)};
+  var pick=function(){var r=document.createRange();r.selectNodeContents(el('code'));var s=getSelection();s.removeAllRanges();s.addRange(r);try{if(document.execCommand('copy'))done()}catch(x){}};
+  if(navigator.clipboard)navigator.clipboard.writeText(code).then(done,pick);else pick();
+};
+// Who sent it. Without an answer the page works all the same
+if(kind!=='event')fetch('https://firestore.googleapis.com/v1/projects/dgff-cf3b6/databases/(default)/documents/'+(kind==='join'?'clubLinks/':'friendLinks/')+code).then(function(a){return a.ok?a.json():null}).then(function(d){
+  if(!d||!d.fields)return;
+  var t=function(k){return (d.fields[k]&&d.fields[k].stringValue)||''},n=t(kind==='join'?'club':'name');
+  if(!n)return;
+  if(d.fields.until&&Number(d.fields.until.integerValue)<Date.now()){el('missing').textContent='This invite has expired. Ask for a new one.';el('missing').hidden=false}
+  el('who').textContent=n;el('who').hidden=false;
+  if(t('course')){el('course').textContent='Home course: '+t('course');el('course').hidden=false}
+  var x=el('face').getContext('2d');x.scale(3,3);
+  if(kind==='join')letter(x,n,t('chatId'));else avatar(x,t('avatarId'));
+  el('logo').setAttribute('display','none');el('face').hidden=false;
+}).catch(function(){});
+// The app's pictures of clubs and players, on a 100 by 100 canvas
+function letter(x,n,id){var h=0;for(var i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))|0;
+  x.fillStyle=['#12387A','#1F5FBF','#2F6FCC','#0F4A9E','#0B2A63'][((h%5)+5)%5];x.beginPath();x.arc(50,50,50,0,7);x.fill();
+  x.fillStyle='#fff';x.font='800 46px Roboto,system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText((n.trim().charAt(0)||'?').toUpperCase(),50,53)}
+function avatar(x,id){
+  var K='#0B1536',p=id.split(':'),hex=function(v,d){return /^[0-9A-F]{6}$/i.test(v||'')?'#'+v:d},B,G,S,g;
+  if(p[0]==='v2'){g=p[1];B=hex(p[2],'#F26B21');G=hex(p[3],'#1E88E5');S=hex(p[4],'#E0AC69')}
+  else{var o={disc_orange:['disc','#F26B21'],disc_blue:['disc','#2E75DB'],basket_green:['basket','#1F7A6B'],basket_sand:['basket','#F26B21'],player_orange:['golfer_m','#F26B21'],player_green:['golfer_m','#1F7A6B'],pine_green:['pine','#1F7A6B'],pine_blue:['pine','#2E75DB']}[id]||['disc','#F26B21'];g=o[0];B=o[1];G='#1E88E5';S='#E0AC69'}
+  var mix=function(c,t,f){var o='#';for(var i=1;i<7;i+=2){var v=parseInt(c.substr(i,2),16);o+=('0'+Math.round(v+(t-v)*f).toString(16)).slice(-2)}return o};
+  var li=function(c,f){return mix(c,255,f)},da=function(c,f){return mix(c,0,f)};
+  var up=function(c,a,b){var q=x.createLinearGradient(0,a,0,b);q.addColorStop(0,li(c,.3));q.addColorStop(.5,c);q.addColorStop(1,da(c,.22));return q};
+  // paint: fill, then a dark edge of width w
+  var paint=function(fl,w,c){if(fl){x.fillStyle=fl;x.fill()}if(w){x.lineWidth=w;x.strokeStyle=c||K;x.stroke()}};
+  var shape=function(d,fl,w,c){var q=new Path2D(d);if(fl){x.fillStyle=fl;x.fill(q)}if(w){x.lineWidth=w;x.strokeStyle=c||K;x.stroke(q)}};
+  var oval=function(l,t,w,h,fl,e,c){x.beginPath();x.ellipse(l+w/2,t+h/2,w/2,h/2,0,0,7);paint(fl,e,c)};
+  var dot=function(cx,cy,r,fl,e,c){oval(cx-r,cy-r,2*r,2*r,fl,e,c)};
+  var rr=function(l,t,w,h,r,fl,e,c){r=Math.min(r,w/2,h/2);x.beginPath();x.moveTo(l+r,t);x.arcTo(l+w,t,l+w,t+h,r);x.arcTo(l+w,t+h,l,t+h,r);x.arcTo(l,t+h,l,t,r);x.arcTo(l,t,l+w,t,r);x.closePath();paint(fl,e,c)};
+  var ln=function(a,b,c,d,w,s){x.beginPath();x.moveTo(a,b);x.lineTo(c,d);paint(null,w,s)};
+  var arc=function(l,t,w,h,a,n,e,s,fl){x.beginPath();x.ellipse(l+w/2,t+h/2,w/2,h/2,0,a*Math.PI/180,(a+n)*Math.PI/180);if(fl)x.closePath();paint(fl,e,s)};
+  var turn=function(a,cx,cy,f){x.save();x.translate(cx,cy);x.rotate(a*Math.PI/180);x.translate(-cx,-cy);f();x.restore()};
+  var sh=function(y,w){oval(50-w/2,y,w,7,'rgba(0,0,0,.18)')},wh=function(cx,cy,r){dot(cx,cy,r,'#1B1F2A',2.2);dot(cx,cy,r*.56,'#C3CAD6');dot(cx,cy,r*.22,'#6B7280')};
+  var W=function(a){return 'rgba(255,255,255,'+a+')'},E=2.2,GL='#BFE3F5';
+  x.lineJoin=x.lineCap='round';x.beginPath();x.arc(50,50,50,0,7);x.clip();x.fillStyle=li(G,.86);x.fillRect(0,0,100,100);
+  var disc=function(r){var ry=r*.42;turn(-20,50,52,function(){oval(53-r,60-ry,2*r,2*ry,'rgba(0,0,0,.18)');oval(50-r,52-ry,2*r,2*ry,up(B,52-ry,52+ry),E);oval(50-r*.72,53-ry*.72,r*1.44,ry*1.44,da(B,.12),1.3,'rgba(11,21,54,.55)');arc(55-r,54-ry,2*r-10,2*ry-4,195,75,3,W(.6))})};
+  var golfer=function(fem,v){var H=fem?'#5A3A22':'#2B2118',sd=da(S,.18);
+    if(fem&&!v){oval(29,28,42,50,H);ln(30,44,18,66,9,H)}
+    shape('M16 100Q18 70 40 66H60Q82 70 84 100Z',up(B,64,100),E);rr(43,56,14,14,4,sd);shape('M40 67L50 78L60 67L55 64L50 70L45 64Z','#fff',1.6);
+    dot(33.5,47,4.2,S);dot(66.5,47,4.2,S);oval(34,29,32,34,S,E);dot(43,46,2.2,K);dot(57,46,2.2,K);dot(43.6,45.4,.8,'#fff');dot(57.6,45.4,.8,'#fff');
+    ln(39.5,41.5,46.5,41,1.8,H);ln(53.5,41,60.5,41.5,1.8,H);arc(43,48,14,9,20,140,1.8,K);
+    if(!fem){arc(33.5,27,33,20,180,180,0,0,H);if(v){shape('M35 50Q36 66 50 66Q64 66 65 50Q58 58 50 57Q42 58 35 50Z',H,1.4);arc(44,52,12,6,30,120,1.5,K)}}
+    else shape('M33 48Q32 26 50 25Q68 26 67 48Q64 36 50 35Q36 36 33 48Z',H,1.4);
+    if(!v){shape('M32 41Q32 21 50 21Q68 21 68 41Z',up(B,21,41),E);shape('M50 41H78Q78 46 70 46L50 44Z',da(B,.15),E);dot(50,31,3,W(.85))}
+    else if(!fem){shape('M32 40Q31 18 50 17Q69 18 68 40Z',up(B,17,40),E);rr(31,34,38,8,4,da(B,.2),E);dot(50,15,3.5,'#fff',1.4)}
+    else rr(32,34,36,6,3,B,E)};
+  var dog=function(pt){var m=li(B,.6);
+    if(pt){shape('M27 46L30 16L48 33Z',da(B,.12),E);shape('M73 46L70 16L52 33Z',da(B,.12),E);shape('M31 38L33 24L42 33Z','#F4B6B6');shape('M69 38L67 24L58 33Z','#F4B6B6')}
+    oval(26,26,48,52,up(B,24,80),E);
+    if(!pt){oval(16,30,18,36,da(B,.28),E);oval(66,30,18,36,da(B,.28),E)}else oval(34,44,32,30,m);
+    oval(37,50,26,22,m,1.5);dot(41,43,3.4,K);dot(59,43,3.4,K);dot(42,42,1.2,'#fff');dot(60,42,1.2,'#fff');oval(45,52,10,7,K);ln(50,59,50,63,1.6);arc(43,58,14,9,0,180,1.6,K);rr(47,64,6,9,3,'#E57373')};
+  var T={disc:function(){disc(38)},putter:function(){disc(29)},
+    disc_top:function(){dot(53,55,34,'rgba(0,0,0,.16)');dot(50,50,34,B,E);dot(50,50,25,da(B,.18),1.3,'rgba(11,21,54,.5)');dot(50,50,17,li(B,.15),1.3,'rgba(11,21,54,.5)');dot(50,50,8,W(.5));arc(20,20,60,60,200,60,3,W(.6))},
+    basket:function(){sh(80,36);rr(47,44,6,40,2,'#AEB7C4',E);oval(36,80,28,8,'#AEB7C4',E);for(var i=0;i<8;i++)ln(27+i*6.6,34,35+i*4.3,60,1.8,'#8B95A5');oval(28,56,44,12,da(B,.15),E);oval(33,58,34,7,li(B,.2));rr(24,25,52,12,6,up(B,24,38),E)},
+    bag:function(){sh(84,40);turn(-14,38,30,function(){rr(33,14,10,22,4,'#F26B21',E)});rr(45,12,10,24,4,'#fff',E);turn(14,62,30,function(){rr(57,14,10,22,4,'#26C6DA',E)});rr(28,32,44,54,11,B,E);ln(30,42,70,42,1.5,'rgba(11,21,54,.6)');rr(33,58,34,24,7,da(B,.18),E);ln(38,64,62,64,2,W(.65));arc(12,34,26,40,120,150,5,'#3A2E2A')},
+    golfer_m:function(){golfer(0,0)},golfer_m2:function(){golfer(0,1)},golfer_w:function(){golfer(1,0)},golfer_w2:function(){golfer(1,1)},dog:function(){dog(0)},dog2:function(){dog(1)},
+    cat:function(){shape('M27 48L30 14L49 31Z',B,E);shape('M73 48L70 14L51 31Z',B,E);shape('M31 38L33 22L43 32Z','#F4B6B6');shape('M69 38L67 22L57 32Z','#F4B6B6');oval(24,29,52,46,up(B,28,76),E);[-6,0,6].forEach(function(d){ln(50+d,30,50+d*.9,38,2,da(B,.38))});oval(38,52,24,17,li(B,.6));
+      [38,62].forEach(function(c){oval(c-6,38,12,13,'#B7E36B',1.5);oval(c-1.4,39.5,2.8,10,K);dot(c+2,41,1.1,'#fff')});shape('M46.5 53H53.5L50 57Z','#E57373',1.2);ln(50,57,50,60,1.4);arc(44,57,6,6,0,160,1.4,K);arc(50,57,6,6,20,160,1.4,K);
+      [-2,2.5].forEach(function(d){ln(36,60+d,17,57+2*d,1.1);ln(64,60+d,83,57+2*d,1.1)})},
+    car:function(){sh(70,80);shape('M9 64V54Q9 49 16 48L30 46L38 35Q40 32 45 32H62Q67 32 70 36L77 46L86 48Q92 50 92 56V64Z',up(B,32,64),E);shape('M41 37L46 35H60L67 37L74 46H36Z',GL,1.6);ln(55,35,55,46,1.6);rr(85,52,6,4,2,'#FFF59D');rr(9,52,4,4,2,'#E57373');ln(44,52,52,52,2,da(B,.35));wh(27,65,9);wh(75,65,9)},
+    suv:function(){sh(72,84);shape('M8 65V46Q8 41 14 40L22 39L28 29Q30 26 34 26H70Q74 26 76 30L83 41L88 43Q93 45 93 52V65Z',up(B,26,65),E);shape('M31 30H70L78 41H26Z',GL,1.6);ln(50,30,50,41,1.8);ln(63,30,66,41,1.8);ln(34,23,68,23,2.2);ln(38,23,38,26,1.6);ln(64,23,64,26,1.6);rr(86,49,6,5,2,'#FFF59D');rr(8,48,4,6,2,'#E57373');wh(26,66,10);wh(76,66,10)},
+    truck:function(){sh(72,86);shape('M7 65V44H52V65Z',up(da(B,.08),44,65),E);ln(9,49,50,49,1.6,'rgba(11,21,54,.6)');shape('M52 65V33Q52 30 56 30H69L78 44L87 46Q93 47 93 53V65Z',up(B,30,65),E);shape('M56 34H68L75 44H56Z',GL,1.6);rr(86,50,6,5,2,'#FFF59D');rr(88,58,6,6,2,'#B0BEC5');rr(7,47,3,5,1.5,'#E57373');wh(24,66,10.5);wh(76,66,10.5)},
+    jeep:function(){sh(72,84);shape('M26 44L30 28H56L62 44',null,3,'#263238');shape('M60 44L57 30H65L70 44Z',GL,1.6);dot(8,54,9,'#1B1F2A',E);dot(8,54,4.5,'#6B7280');shape('M12 65V46Q12 43 16 43H84Q92 43 92 50V65Z',up(B,43,65),E);rr(28,47,30,14,3,null,1.6,da(B,.15));dot(88,50,4.2,'#FFF59D',1.5);[55,58,61].forEach(function(y){ln(84,y,92,y,1.4)});wh(30,66,11);wh(74,66,11)},
+    pine:function(){oval(8,70,84,26,'rgba(139,195,74,.55)');[[32,80,44],[66,84,56]].forEach(function(t){var h=t[2],w=h*.42;rr(t[0]-2.5,t[1],5,h*.22,1.5,'#6D4C41');for(var i=0;i<3;i++){var a=t[1]-h+i*h*.26,b=t[1]-h*.12-(2-i)*h*.2+6,k=w*(.55+i*.22);shape('M'+(t[0]-k)+' '+b+'L'+t[0]+' '+a+'L'+(t[0]+k)+' '+b+'Z',up(B,a,b),1.8)}})}};
+  (T[g]||T.disc)();
+  dot(50,50,46.5,null,7,G);dot(50,50,50,null,1.4,da(G,.45));dot(50,50,43,null,1.2,da(G,.35));
+}
+})();
+</script>
+</body>
+</html>
