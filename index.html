@@ -73,7 +73,7 @@ nav a{padding:10px 0}
 
 <section id="privacy" hidden>
 <h1>Privacy policy</h1>
-<p>Last changed December 25, 2026</p>
+<p>Last changed December 26, 2026</p>
 <p>This policy is about the Disc Friend Finder app and this web page. Questions? Write to <a href="mailto:discfriendfinder@gmail.com">discfriendfinder@gmail.com</a>.</p>
 
 <h2>What we collect</h2>
@@ -92,8 +92,8 @@ nav a{padding:10px 0}
 <h2>Who can see it</h2>
 <ul>
 <li><b>Other players</b> see your username, picture and profile. They also see your best scores on course leaderboards, and what you post, host or join. You choose who sees your shared rounds and stats.</li>
-<li><b>Invite links:</b> if you share your friend link, anyone who has it can see your username and picture on this page and add you. A club link shows the club's name and home course.</li>
-<li><b>Your real name</b> is hidden unless you choose to show it to everyone, friends, clubs, or friends and clubs. For an event that isn't hosted by a club, the host and the players on it see it too.</li>
+<li><b>Invite links:</b> if you share your friend link, anyone who has it can see your username and picture on this page and add you. A club link shows the club's name and home course. A link to help run an event shows the event's name, course and day.</li>
+<li><b>Your real name</b> is hidden unless you choose to show it to everyone, friends, clubs, or friends and clubs. For an event that isn't hosted by a club, the host, the host's assistants and the players on it see it too.</li>
 <li><b>Chats</b> are for the players in them. If a message is reported, our team sees the report and what was reported.</li>
 <li><b>Our team</b> sees your email address, real name, reports and warnings when they help you or review a report. Only our admins and the app's owner can look at your date of birth and security answer, to help you get back into your account. Each time they look is written down.</li>
 <li><b>The app's owner</b> runs the database, so they can technically reach everything stored in it, including chats.</li>
@@ -147,7 +147,7 @@ nav a{padding:10px 0}
 <p>Send us an email from the address on your account, with your username. We may ask a question to make sure it's you. We delete the account within 30 days and write to you when it's done.</p>
 <a class="go" href="mailto:discfriendfinder@gmail.com?subject=Delete%20my%20account&amp;body=Please%20delete%20my%20Disc%20Friend%20Finder%20account.%0A%0AMy%20username%3A%20">Email us</a>
 <h2>What is deleted</h2>
-<p>Your profile, email address, real name, date of birth, security question and answer, friends, messages, photos, events you host, stats and leaderboard scores.</p>
+<p>Your profile, email address, real name, date of birth, security question and answer, friends, messages, photos, events you host, event invites, stats and leaderboard scores.</p>
 <h2>What stays</h2>
 <ul>
 <li>Scorecards you shared with other players stay for them. Your name on them becomes "Deleted player".</li>
@@ -186,12 +186,13 @@ if(page==='privacy'||page==='delete'||page==='help'){
   return;
 }
 var event=q.get('e')||'',code='',kind='';
-var c=(q.get('c')||'').toUpperCase(),f=(q.get('f')||'').toUpperCase();
+var c=(q.get('c')||'').toUpperCase(),f=(q.get('f')||'').toUpperCase(),t=(q.get('t')||'').toUpperCase();
 if(/^[A-Z0-9]{8}$/.test(c)){kind='join';code=c}
 else if(/^[A-Z0-9]{8}$/.test(f)){kind='friend';code=f}
+else if(/^[A-Z0-9]{8}$/.test(t)){kind='assist';code=t}
 else if(/^\d{13}_[A-Za-z0-9]{1,20}$/.test(event)){kind='event';code=event}
 if(!kind)return;
-var L={join:['Join the club on Disc Friend Finder','Your code goes in by itself','c'],friend:['Be friends on Disc Friend Finder','Add each other as friends','f'],event:['Play together on Disc Friend Finder','See when and where it is','e']}[kind];
+var L={join:['Join the club on Disc Friend Finder','Your code goes in by itself','c'],friend:['Be friends on Disc Friend Finder','Add each other as friends','f'],event:['Play together on Disc Friend Finder','See when and where it is','e'],assist:['Help run an event on Disc Friend Finder','Become an assistant TD','t']}[kind];
 el('title').textContent=L[0];el('words').textContent='Do you have the app?';el('yes').textContent=L[1];
 el('after').hidden=false;el('not').hidden=false;
 if(kind==='join'){el('code').textContent=code;el('codeRow').hidden=false}
@@ -207,12 +208,18 @@ el('copy').onclick=function(){
   if(navigator.clipboard)navigator.clipboard.writeText(code).then(done,pick);else pick();
 };
 // Who sent it. Without an answer the page works all the same
-if(kind!=='event')fetch('https://firestore.googleapis.com/v1/projects/dgff-cf3b6/databases/(default)/documents/'+(kind==='join'?'clubLinks/':'friendLinks/')+code).then(function(a){return a.ok?a.json():null}).then(function(d){
+if(kind!=='event')fetch('https://firestore.googleapis.com/v1/projects/dgff-cf3b6/databases/(default)/documents/'+({join:'clubLinks/',friend:'friendLinks/',assist:'tdInvites/'}[kind])+code).then(function(a){return a.ok?a.json():null}).then(function(d){
   if(!d||!d.fields)return;
   var t=function(k){return (d.fields[k]&&d.fields[k].stringValue)||''},n=t(kind==='join'?'club':'name');
   if(!n)return;
   if(d.fields.until&&Number(d.fields.until.integerValue)<Date.now()){el('missing').textContent='This invite has expired. Ask for a new one.';el('missing').hidden=false}
   el('who').textContent=n;el('who').hidden=false;
+  if(kind==='assist'){
+    var w=d.fields.at?new Date(Number(d.fields.at.integerValue)):null;
+    el('who').textContent=n;el('who').hidden=false;
+    el('course').textContent=t('course')+(w?', '+w.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}):'');el('course').hidden=false;
+    return;
+  }
   if(t('course')){el('course').textContent='Home course: '+t('course');el('course').hidden=false}
   var x=el('face').getContext('2d');x.scale(3,3);
   if(kind==='join')letter(x,n,t('chatId'));else avatar(x,t('avatarId'));
