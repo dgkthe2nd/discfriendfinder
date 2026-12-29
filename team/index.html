@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Disc Friend Finder team</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.gstatic.com/firebasejs/; connect-src https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://script.google.com https://script.googleusercontent.com https://api.web3forms.com">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eaf2ff,#0b1536);--ink:light-dark(#0b1536,#e7eef9);--card:light-dark(#fff,#14224d);--soft:light-dark(#dce8fb,#1b2d63);--line:light-dark(#7488ae,#6a7fb8);--red:light-dark(#a33a05,#ff9147);--blue:light-dark(#2b6fd2,#1f5fbf);--disc:light-dark(#f5b800,#f26b21);--bar:light-dark(#3565b0,#0b1536);--edge:light-dark(#86a9de,#6a7fb8)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.45 Roboto,system-ui,sans-serif;overflow-wrap:break-word}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #f26b21;outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--bar);color:#fff;border-bottom:5px solid var(--disc);padding:10px 16px}header>div{max-width:1200px;margin:auto;display:flex;align-items:center;gap:10px;min-height:44px}
+header b{flex:1;font-size:20px;font-weight:900;line-height:1.1}header button{background:none;border:2px solid var(--edge);color:#fff;border-radius:12px;min-height:44px;padding:0 14px;font-weight:700}
+.tag{background:#1f5fbf;color:#fff;border-radius:12px;padding:3px 10px;border:1.5px solid #fff6;font-weight:800;font-size:14px}
+main{max-width:1200px;margin:auto;padding:16px 16px 60px}.narrow{max-width:720px;margin:auto}
+h2{font-size:22px;line-height:1.15;margin:4px 0 10px;font-weight:900;display:flex;gap:9px;align-items:center}h3{font-size:18px;margin:18px 0 8px;font-weight:900}p{margin:0 0 9px}
+.two{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){.two{grid-template-columns:3fr 2fr}}
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.tile{display:flex;flex-direction:column;background:var(--card);border:0;border-radius:18px;padding:13px;min-height:98px;text-align:left;font-weight:800;line-height:1.2}.tile div{display:flex;width:100%;justify-content:space-between;align-items:start;margin-bottom:9px}
+.ic{width:38px;height:38px;border-radius:11px;background:var(--blue);color:#fff;display:grid;place-items:center;flex:none}.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.n{background:#c74a0a;color:#fff;border-radius:12px;min-width:24px;padding:1px 8px;text-align:center;font-weight:800;font-size:15px}
+.box{background:var(--card);border-radius:18px;padding:15px;margin-bottom:12px}.list{background:var(--card);border-radius:18px;overflow:hidden;margin-top:12px}
+.it{display:flex;width:100%;gap:11px;align-items:center;text-align:left;background:none;border:0;border-top:1px solid color-mix(in srgb,var(--line) 45%,transparent);padding:10px 14px;min-height:62px}.it:first-child{border-top:0}.it>span:nth-child(2){flex:1}
+small{font-size:14.5px;display:block}.big{font-size:20px;font-weight:900;line-height:1.2}
+.row{display:flex;flex-wrap:wrap;gap:9px;margin-top:11px}.btn{border:0;border-radius:16px;min-height:50px;padding:0 16px;font-weight:900;background:var(--blue);color:#fff}.btn.o{background:#c74a0a}.btn.q{background:none;border:2px solid var(--line);color:var(--ink)}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 14px;margin:9px 0}dt{font-weight:700}dd{margin:0}
+.say{background:var(--soft);border-radius:12px;padding:10px 12px;margin:9px 0;white-space:pre-wrap;font-size:15.5px;max-height:320px;overflow:auto}
+.pic{display:block;max-width:100%;max-height:420px;border-radius:14px;margin:9px 0}.round{width:150px;height:150px;border-radius:50%;object-fit:cover}
+input:not([type=checkbox]),select,textarea{width:100%;background:var(--card);border:2px solid var(--line);border-radius:12px;min-height:48px;padding:9px 12px;font-size:16.5px}label{display:block;font-weight:700;margin:11px 0 4px}
+.ck{display:flex;gap:10px;align-items:center;font-weight:500;min-height:40px;margin:0}.ck input{width:22px;height:22px;accent-color:var(--blue);flex:none}
+dialog{border:0;border-radius:20px;background:var(--soft);color:var(--ink);padding:20px;width:min(560px,calc(100vw - 24px));max-height:90dvh;overflow:auto}dialog::backdrop{background:#000a}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0b1536;color:#fff;border:2px solid var(--disc);border-radius:14px;padding:12px 18px;width:max-content;max-width:calc(100vw - 32px);z-index:20;font-weight:700}#toast:empty{display:none}
+.warn{border:2px solid #f26b21}.msg{max-width:85%;margin:0 0 9px;background:var(--card);border-radius:14px;padding:9px 13px;white-space:pre-wrap}.msg.me{margin-left:auto;background:var(--blue);color:#fff}
+.tag.founder{background:#12387a;border-color:#f5b800}.tag.admin{background:#c2480b}
+</style></head><body>
+<header><div id="top"><b>Disc Friend Finder team</b></div></header><main id="main"><p>Loading...</p></main><dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<script>window.TEAM_CONFIG={apiKey:"AIzaSyCh0vQptsvk1quYMGm68pH_ZO05mIrRsmA",authDomain:"dgff-cf3b6.firebaseapp.com",projectId:"dgff-cf3b6",storageBucket:"dgff-cf3b6.firebasestorage.app",messagingSenderId:"550374428591",appId:"1:550374428591:web:f20fe130eaef1ac48fe95a"}</script>
+<script type="module">
+const V='13.5.1',S='https://www.gstatic.com/firebasejs/'+V+'/'
+const $=q=>document.querySelector(q),esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const MIN=6e4,HOUR=60*MIN,DAY=24*HOUR,now=()=>Date.now()
+const TEAM_MAIL='discfriendfinder@gmail.com'
+// The same lengths, reasons and limits as the app (ModLevels, AppModeration, Staff)
+const LABELS=['15 minutes','30 minutes','1 hour','3 hours','6 hours','12 hours','24 hours','1 week','2 weeks','1 month','180 days','1 year','Permanent ban'],LAST=12
+const MS=[15*MIN,30*MIN,HOUR,3*HOUR,6*HOUR,12*HOUR,DAY,7*DAY,14*DAY,30*DAY,180*DAY,365*DAY,-1]
+const REASONS=['Inappropriate content','Nudity or sexual content','Harassment or bullying','Vulgar language','Racism','Bigotry or hate','Violence or threats','Spam or fake photos',"Used someone else's photo",'Other']
+const VIOL=['suspend','ban','name','info','photo']
+const when=ms=>ms?new Date(ms).toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}):'',whenZone=ms=>new Date(ms).toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})
+const length=l=>LABELS[Math.min(Math.max(l,0),LAST)].toLowerCase(),photoLength=l=>l>=LAST?'for good':'for '+length(l),key=n=>String(n).toLowerCase().replace(/[^a-z0-9]/g,'')
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t.trim().toLowerCase())))].map(b=>b.toString(16).padStart(2,'0')).join('')
+const b64=s=>/^[A-Za-z0-9+/=\s]+$/.test(s||'')?s.replace(/\s/g,''):'',photo=(s,c='')=>b64(s)?`<img class="pic ${c}" alt="The picture" src="data:image/jpeg;base64,${b64(s)}">`:'<p>The picture is gone.</p>'
+const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`
+
+// ---------- Buttons: each one keeps its function here while it is on the page ----------
+let F=new Map(),fn=0
+const on=f=>{F.set(++fn,f);return`data-f="${fn}"`},btn=(t,f,c='')=>`<button class="btn ${c}" ${on(f)}>${esc(t)}</button>`
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-f]');if(!b||b.disabled)return;const f=F.get(+b.dataset.f);if(!f)return;b.disabled=true;try{await f(b)}catch(x){console.warn(x);toast(trouble(x))}if(b.isConnected)b.disabled=false})
+let building=0;const sweep=()=>{if(building)return;for(const k of F.keys())if(!document.querySelector(`[data-f="${k}"]`))F.delete(k)}
+let tt;const toast=t=>{$('#toast').textContent=t;clearTimeout(tt);tt=setTimeout(()=>$('#toast').textContent='',6500)}
+const trouble=x=>x?.code==='permission-denied'?"The database said no. It may have been handled already, or you don't have this power.":x?.code==='not-found'?"It isn't there any more.":"That didn't work. Check your connection and try again."
+
+// ---------- Icons ----------
+const P={rep:'M5 21V4h13l-3 4.5 3 4.5H5',name:'M4 7V4h16v3M12 4v16M9 20h6',pic:'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',ok:'M4 12l5 5L20 6',per:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-5 15-5 16 0',ban:'M12 3a9 9 0 100 18 9 9 0 000-18zM6 6l12 12',team:'M8 11a3 3 0 100-6 3 3 0 000 6zM17 11a3 3 0 100-6M2 20c1-5 11-5 12 0M16 15c3 0 5 2 6 5',chat:'M4 5h16v11H10l-5 4v-4H4z',cam:'M4 8h4l2-3h4l2 3h4v11H4zM12 16a3 3 0 100-6 3 3 0 000 6',club:'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z',back:'M9 14l-5-5 5-5M4 9h10a6 6 0 010 12h-3'}
+const ic=k=>`<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P[k]}"/></svg></span>`
+const tile=(k,t,n,to)=>`<button class="tile" ${on(()=>go(to))}><div>${ic(k)}${n?`<span class="n">${n}</span>`:''}</div>${t}</button>`
+const line=(k,t,u,r,f)=>`<button class="it" ${on(f)}>${ic(k)}<span><b>${esc(t)}</b><small>${esc(u)}</small></span><small>${esc(r)}</small></button>`
+
+let A,D,auth,db,user=null,me=null,regs=[],page=['home'],past=[]
+const L={reports:[],photos:[],asks:[],back:[],appeals:[],checks:[],flags:[]}
+const isAdmin=()=>me&&(me.role==='founder'||me.role==='admin'),founder=()=>me?.role==='founder',can=p=>isAdmin()||!!me?.powers?.includes(p)
+const doc=(...p)=>D.doc(db,p.join('/')),col=p=>D.collection(db,p),rows=s=>s.docs.map(d=>({id:d.id,...d.data()}))
+const one=async p=>{const d=await D.getDoc(doc(p));return d.exists()?{id:d.id,...d.data()}:null},all=async(p,...w)=>rows(await D.getDocs(D.query(col(p),...w)))
+
+// ---------- What the team does. Every action is saved together with a line in the team's log, like in the app ----------
+function putLog(b,kind,uid,name,text,reason='',level=-1){const r=D.doc(col('staffLog'));b.set(r,{byUid:me.uid,byName:me.name,byRole:me.role,kind,targetUid:uid,targetName:name,text,reason:reason.slice(0,500),level,at:now(),undone:false});return r.id}
+async function note(kind,uid,name,text){const b=D.writeBatch(db);putLog(b,kind,uid,name,text);await b.commit()}
+async function act(kind,uid,name,text,reason,level,also){
+  const b=D.writeBatch(db),id=putLog(b,kind,uid,name,text,reason,level),undo=kind==='lift'||kind==='photo_lift'
+  if(undo||VIOL.includes(kind))b.set(doc('playerRecords',uid),{violations:D.increment(undo?-1:1),name,byUid:me.uid,logId:id,lastAt:now()},{merge:true})
+  also(b,id);await b.commit();if(kind==='suspend'||kind==='ban')pace().catch(()=>{})
+}
+async function pace(){ // Too many suspensions in an hour: the level above gets a flag
+  if(founder())return
+  const c=await one('config/app')||{},warn=Math.max(1,c.warnAt??5),most=Math.max(2,c.limitAt??10)
+  const n=(await all('staffLog',D.where('at','>',now()-HOUR))).filter(a=>a.byUid===me.uid&&(a.kind==='suspend'||a.kind==='ban')).length,limit=n>=most
+  if(n!==warn&&!(limit&&(n-most)%5===0))return
+  await D.addDoc(col('staffFlags'),{uid:me.uid,name:me.name,role:me.role,kind:limit?'limit':'warn',count:n,at:now(),reviewed:false})
+  if(limit)fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'990dd4eb-1be9-4571-ae69-f3ae5d822291',from_name:'Disc Friend Finder',subject:'Team Report - Too many actions',message:`${me.name} (${me.role}) made ${n} suspensions and bans in the last hour. The limit is ${most}.\n\nOpen Disc Friend Finder as the Founder, then Team activity, to review them.`})}).catch(()=>{})
+}
+const violations=async uid=>Math.max(0,(await one('playerRecords/'+uid))?.violations??0)
+const least=r=>!r?0:Math.min(LAST,Math.max(0,(r.level??-1)+1-Math.floor((now()-(r.lastAt||0))/(14*DAY))))
+const mayGive=(l,v)=>isAdmin()||(can('suspend')&&l<=me.maxLevel&&(l<LAST||can('ban'))&&(l<=7||v>=3))
+const mayPhoto=(l,v)=>l<0||isAdmin()||(can('photos')&&(l<=7||(l<=me.maxLevel&&(l<LAST||can('ban'))&&v>=3)))
+const active=r=>!!r&&(r.permanent===true||(r.until||0)>now())
+const ends=r=>r.permanent?'Banned for good':'Suspended until '+when(r.until)
+async function restrict(uid,name,was,level,reason,about,infractionAt){
+  const t=now(),len=MS[level],ban=len<0
+  await act(ban?'ban':'suspend',uid,name,ban?`Banned ${name}`:`Suspended ${name} for ${length(level)}`,reason,level,(b,id)=>{
+    b.set(doc('appRestrictions',uid),{name,level,lastAt:t,permanent:ban,until:ban?0:t+len,prevLevel:was?.level??-1,prevLastAt:was?.lastAt??0,reason:reason.trim().slice(0,500),about,infractionAt,everBanned:ban||was?.everBanned===true||was?.permanent===true,byUid:me.uid,byName:me.name,logId:id})
+    if(ban)b.set(doc('hiddenPlayers',uid),{at:t});else if(was?.permanent)b.delete(doc('hiddenPlayers',uid))
+  })
+  flagMails(uid).catch(x=>console.warn(x));return t
+}
+const lift=r=>act('lift',r.id,r.name,r.permanent?`Lifted the ban on ${r.name}`:`Ended ${r.name}'s suspension`,'',-1,(b,id)=>{
+  b.update(doc('appRestrictions',r.id),{until:0,permanent:false,level:r.prevLevel??-1,lastAt:r.prevLastAt??0,everBanned:r.everBanned===true||r.permanent===true,byUid:me.uid,byName:me.name,logId:id});if(r.permanent)b.delete(doc('hiddenPlayers',r.id))})
+const mailOf=async uid=>(await one('userContacts/'+uid).catch(()=>null))?.email||''
+async function flagMails(uid){ // Remember every email this account had, as a scramble that can't be read back
+  const had=(await all('emailTrail',D.where('uid','==',uid))).map(x=>x.hash),mail=await mailOf(uid),old=(await one('formerAccounts/'+uid))?.emailHash
+  if(mail){const h=await sha(mail);if(!had.includes(h)){had.push(h);D.setDoc(doc('emailTrail',uid+'_'+h),{uid,hash:h,at:D.serverTimestamp()}).catch(()=>{})}}
+  if(old)had.push(old);if(!had.length)return
+  const b=D.writeBatch(db);new Set(had).forEach(h=>b.set(doc('flaggedEmails',h),{uids:{[uid]:now()}},{merge:true}));await b.commit()
+}
+async function sharedWith(uid){const found=new Set();for(const t of await all('emailTrail',D.where('uid','==',uid)))Object.keys((await one('flaggedEmails/'+t.hash))?.uids||{}).forEach(u=>found.add(u));found.delete(uid)
+  return Promise.all([...found].map(async u=>{const r=await one('appRestrictions/'+u);return{uid:u,name:r?.name||'Player',r}}))}
+const ask=(uid,name,level,reason,about,infractionAt,v,photos)=>D.addDoc(col('staffApprovals'),{targetUid:uid,targetName:name,level,reason:reason.slice(0,500),about,infractionAt,byUid:me.uid,byName:me.name,at:now(),status:'open',violations:v,kind:photos?'photos':'suspend'})
+  .then(()=>note('ask',uid,name,photos?`Asked to turn off new photos of ${name} ${photoLength(level)}`:`Asked for ${length(level)} for ${name}`).catch(()=>{}))
+const closeAsk=(a,status)=>D.updateDoc(doc('staffApprovals',a.id),{status,handledBy:me.name})
+async function closeReport(r,status){await D.updateDoc(doc('playerReports',r.id),{status,handledAt:now(),handledBy:me.name})
+  if(status==='dismissed')note('dismiss',r.targetUid,r.targetName,r.kind==='club'?`Dismissed a report about the club name ${r.chatName}`:`Dismissed a ${r.kind==='name'?'username report':'report'} about ${r.targetName}`).catch(()=>{})}
+const closeAll=(l,s)=>Promise.all(l.map(r=>closeReport(r,s)))
+async function check(uid,name,reason){const b=D.writeBatch(db);b.set(D.doc(col('leniencyChecks')),{targetUid:uid,targetName:name,byUid:me.uid,byName:me.name,reason:reason.trim().slice(0,300),at:now(),reversed:false});putLog(b,'check',uid,name,`Gave ${name} a leniency check`,reason);await b.commit()}
+const blocked=(name,reason)=>({name:name.slice(0,60),reason:reason.slice(0,300),at:now(),byName:me.name})
+const blockName=(name,reason,uid)=>act('name',uid,name,'Blocked the username '+name,reason,-1,b=>b.set(doc('blockedNames',key(name)),blocked(name,reason)))
+async function takeName(g){const r=g.first
+  if(r.kind!=='club'){await blockName(r.targetName,g.reasons,r.targetUid);return`${r.targetName} is blocked. They have to pick a new name.`}
+  const t='Temporary Club '+(1000+Math.floor(Math.random()*9000))
+  await act('name',r.targetUid,r.targetName,`Blocked the club name ${r.chatName}. The club is ${t} until its leader picks a new name`,g.reasons,-1,b=>{b.set(doc('blockedNames','club_'+key(r.chatName)),blocked(r.chatName,g.reasons));b.update(doc('chats',r.chatId),{name:t,mustName:true})})
+  return`${r.chatName} is blocked. The club is called ${t} until its leader picks a new name.`}
+function photoFields(uid,name,level,reason,was,id){const base={name,reason:reason.slice(0,500),byUid:me.uid,byName:me.name,logId:id}
+  if(level<0)return was?base:{...base,level:-1,until:0,permanent:false,lastAt:0,prevLevel:-1,prevLastAt:0}
+  const len=MS[level],t=now();return{...base,level,until:len<0?0:t+len,permanent:len<0,lastAt:t,prevLevel:was?.level??-1,prevLastAt:was?.lastAt??0}}
+async function takePicture(g,preset,reason,level,was){const r=g.first,{targetUid:uid,targetName:name}=r
+  const what=g.club?`Took away the club picture of ${g.clubName}, added by ${name}`:`Took away the profile picture of ${name}`
+  const go=swap=>act('photo',uid,name,what+(level<0?'':' and turned off new photos '+photoLength(level)),reason,level,(b,id)=>{b.delete(doc('courseImages',g.pic))
+    if(swap)g.club?b.update(doc('chats',g.club),{pic:preset}):b.update(doc('users',uid),{avatarId:preset})
+    b.set(doc('photoBlocks',uid),{...photoFields(uid,name,level,reason,was,id),removedAt:now(),club:g.clubName.slice(0,60)},{merge:true})})
+  // Changed since, or the club is gone: then there is nothing to swap, and the rest is still done
+  try{await go(true)}catch(x){await go(false)}}
+
+// ---------- Emails about suspensions, through the script in the team's Gmail ----------
+function notice(to,name,level,startedAt,reason,about,at){const ban=level>=LAST,SUB='Suspension or Ban appeal',BODY='Name:\nAccount Email:\nDuration of suspension:\nReason:\n'
+  const r=[['User name',name],['Action',ban?'Permanent ban':'Suspended for '+LABELS[level]],!ban&&['Ends',whenZone(startedAt+MS[level])],['Reason',reason],about&&['What it was about',about],at>0&&['Time of infraction',whenZone(at)]].filter(Boolean)
+  const intro=ban?'Your Disc Friend Finder account has been banned.':'Your Disc Friend Finder account has been suspended.',link=`mailto:${TEAM_MAIL}?subject=${encodeURIComponent(SUB)}&body=${encodeURIComponent(BODY)}`
+  return{to,subject:ban?'Your Disc Friend Finder account is banned':'Your Disc Friend Finder account is suspended',text:`${intro}\n\n${r.map(x=>x.join(': ')).join('\n')}\n\nTo appeal, email ${TEAM_MAIL} with the subject "${SUB}" and include:\n${BODY}`,
+  html:`<p>${esc(intro)}</p><p>${r.map(x=>`<b>${esc(x[0])}:</b> ${esc(x[1])}`).join('<br>')}</p><p><a href="${esc(link)}">Appeal this decision</a></p><p>If the link doesn't open your email, write to ${TEAM_MAIL} with the subject "${SUB}" and include your name, account email, duration of suspension and reason.</p>`}}
+async function sendMail(s,m){const r=await fetch(s.url,{method:'POST',body:JSON.stringify({secret:s.secret,...m})});return(await r.text()).trim()==='sent'}
+const setup=async()=>{const s=isAdmin()&&await one('moderation/email').catch(()=>null);return s&&/^https:\/\/script\.google\.com\/(a\/[^/]+\/)?macros\/s\/[\w-]+\/exec$/.test(s.url||'')&&s.secret?s:null}
+async function tellPlayer(uid,name,level,startedAt,reason,about,at){const to=await mailOf(uid);if(!to)return`${name} is out of the app. There is no email on file, so none was sent.`
+  const m=notice(to,name,level,startedAt,reason,about,at),s=await setup()
+  if(s)try{if(await sendMail(s,m))return`${name} is out of the app and was emailed.`}catch(x){console.warn(x)}
+  try{await D.addDoc(col('mailQueue'),{...m,byUid:me.uid,at:now()});return`${name} is out of the app. The email goes out the next time an admin or the Founder opens the app.`}catch(x){return`${name} is out of the app, but the email couldn't be saved.`}}
+
+// ---------- Windows with questions ----------
+const dlg=$('#dlg'),shut=()=>dlg.close(),open=h=>{dlg.innerHTML=h;dlg.showModal();dlg.scrollTop=0}
+dlg.addEventListener('close',()=>{dlg.innerHTML='';sweep()})
+const reasonBox=`<label>Why (the player sees this)</label>${REASONS.map(r=>`<label class="ck"><input type="checkbox" name="why" value="${esc(r)}">${esc(r)}</label>`).join('')}<label for="det">Details</label><input id="det" maxlength="200">`
+function theReason(){const p=[...dlg.querySelectorAll('[name=why]:checked')].map(x=>x.value),d=$('#det').value.trim();if(!p.length){toast('Pick a reason first.');return null}if(p.includes('Other')&&!d){toast('Add details for "Other".');return null}return[p.filter(x=>x!=='Other').join(', '),d].filter(Boolean).join('. ')}
+const say=(title,text,ok,f,field)=>open(`<div class="big">${esc(title)}</div><p>${esc(text)}</p>${field?`<label for="det">${field}</label><textarea id="det" rows="3" maxlength="300"></textarea>`:''}<div class="row">${btn(ok,async()=>{const t=field?$('#det').value.trim():'';if(field&&!t)return toast('Type a reason first.');await f(t);shut()},'o')}${btn('Cancel',shut,'q')}</div>`)
+async function suspendBox(uid,name,about,at,extra,after){const was=await one('appRestrictions/'+uid),v=await violations(uid),lo=least(was)
+  open(`<div class="big">Suspend or ban ${esc(name)}</div><p>They can't use any part of the app until it ends. ${esc(extra)}</p><label for="len">How long</label><select id="len"><option value="">Choose</option>${LABELS.map((t,i)=>`<option value="${i}" ${i<lo?'disabled':''}>${t}${mayGive(i,v)?'':' (needs approval)'}</option>`).join('')}</select>
+  <p style="margin-top:8px">${was&&was.level>=0?`Last time: ${length(was.level)}. A repeat has to be longer unless it has been a while. `:''}${v?plural(v,'past violation'):'No past violations'}.</p>${reasonBox}<div class="row">${btn('Suspend or ban',async()=>{
+    if($('#len').value==='')return toast('Pick how long first.');const l=+$('#len').value,why=theReason();if(!why)return
+    if(!mayGive(l,v)){await ask(uid,name,l,why,about,at,v,false);shut();return toast('Sent for approval. Nothing happens to the player until then.')}
+    const t=await restrict(uid,name,was,l,why,about,at);shut();toast(`${name} is out of the app.`);const extraWords=await after?.()||'';const m=await tellPlayer(uid,name,l,t,why,about,at);toast(m+(extraWords?' '+extraWords:''));draw()},'o')}${btn('Cancel',shut,'q')}</div>`)}
+const DRAW={disc:'Driver',disc_top:'Disc',putter:'Putter',basket:'Basket',bag:'Disc bag',dog:'Dog',cat:'Cat'},CLUBS={shield:'Shield',trophy:'Trophy',star:'Star',hills:'Hills',chains:'Chains',flag:'Flag',bolt:'Bolt',crown:'Crown'}
+async function pictureBox(g){const uid=g.first.targetUid,was=await one('photoBlocks/'+uid),v=await violations(uid),lo=least(was&&was.level>=0?was:null)
+  open(`<div class="big">Take the picture away</div><p>One of the app's drawings goes in its place. The player can still use the rest of the app. This counts as a violation (${v?plural(v,'past violation'):'none before'}).</p><label for="pre">Drawing</label><select id="pre">${Object.entries(g.club?CLUBS:DRAW).map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</select>
+  <label for="len">No new photos for</label><select id="len"><option value="-1">They can add a new one right away</option>${LABELS.map((t,i)=>`<option value="${i}" ${i<lo?'disabled':''}>${i===LAST?'For good':t}${mayPhoto(i,v)?'':' (needs approval)'}</option>`).join('')}</select>${reasonBox}<div class="row">${btn('Take it away',async()=>{
+    const l=+$('#len').value,why=theReason();if(!why)return;const k=$('#pre').value,preset=g.club?`v2:${k}:12387A:F5B800:E0AC69`:`v2:${k}:F26B21:1E88E5:E0AC69`,alone=mayPhoto(l,v)
+    await takePicture(g,preset,why,alone?l:-1,was);let w='The picture is gone.'
+    if(!alone)try{await ask(uid,g.first.targetName,l,why,g.club?'Club picture of '+g.clubName:'Photos',now(),v,true);w+=' The length was sent for approval.'}catch(x){w+=" The length couldn't be sent for approval."}
+    await closeAll(g.list,'actioned');shut();toast(w)},'o')}${btn('Cancel',shut,'q')}</div>`)}
+const checkBox=(uid,name,after)=>say('Give a leniency check','For something borderline. It counts for 7 days, and the player isn\'t told. Three at once means it is time to act.','Give check',async t=>{await check(uid,name,t);await after?.();toast('Check given.')},'Reason')
+
+// ---------- Reports, grouped the way the app does ----------
+const isName=r=>r.kind==='name'||r.kind==='club',isPic=r=>String(r.chatId).startsWith('picture:'),isEvent=r=>/\/|^events/.test(r.chatId||''),isReal=r=>r.chatId==='realname'
+const group=(l,k)=>[...l.reduce((m,r)=>m.set(k(r),[...(m.get(k(r))||[]),r]),new Map()).values()]
+const sum=l=>({list:l,first:l[0],from:l.length===1?l[0].reporterName:plural(l.length,'player'),reasons:[...new Set(l.flatMap(r=>(r.reason||'').split(', ')).filter(Boolean))].join(', ')})
+const chatReports=()=>can('reports')?L.reports.filter(r=>!isName(r)&&!isPic(r)):[]
+const nameReports=()=>can('names')?group(L.reports.filter(isName),r=>(r.kind==='club'?r.chatId+key(r.chatName):r.targetUid+key(r.targetName))).map(sum):[]
+const picReports=()=>can('photos')?group(L.reports.filter(isPic),r=>r.chatId.split(':')[1]).map(l=>{const p=l[0].chatId.split(':'),club=p[2]||'';return{...sum(l),pic:p[1],club,clubName:club?l[0].chatName.replace(/^Club picture of /,''):''}}):[]
+const asks=()=>isAdmin()?L.asks.filter(a=>a.status==='open'&&(a.kind!=='delete'||founder())):[]
+const aboutOf=r=>isEvent(r)||isReal(r)||isPic(r)?r.chatName:`Messages in the chat "${r.chatName}"`
+const subject=r=>isEvent(r)||isReal(r)||isPic(r)?r.chatName:r.kind==='club'?'Club name: '+r.chatName:r.kind==='name'?'Username: '+r.targetName:'Chat: '+r.chatName
+const info=o=>`<dl>${Object.entries(o).filter(x=>x[1]).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`
+const player=(uid,name)=>btn("Player's record",()=>go(['player',uid,name]),'q'),kindText=h=>h>0?`Hole ${h} photo`:h===0?'Course map':'Course photo'
+
+// ---------- Pages ----------
+const PAGES={
+home(){
+  const c=chatReports(),n=nameReports(),p=picReports(),a=asks(),b=L.back,ph=can('photos')?L.photos:[],cl=isAdmin()?L.appeals:[],w=[],u=[]
+  c.forEach(r=>w.push([r.createdAt,'rep',r.targetName,r.reason,()=>go(['reports'])]));n.forEach(g=>w.push([g.first.createdAt,'name',g.first.kind==='club'?g.first.chatName:g.first.targetName,(g.first.kind==='club'?'Club name. ':'Username. ')+g.reasons,()=>go(['names'])]))
+  p.forEach(g=>w.push([g.first.createdAt,'pic',g.clubName||g.first.targetName,'Picture. '+g.reasons,()=>go(['pictures'])]));a.forEach(x=>w.push([x.at,'ok',x.targetName,x.kind==='delete'?'Account to delete':(x.kind==='photos'?'No new photos ':'Suspension, ')+length(x.level)+' to approve',()=>go(['asks'])]))
+  b.forEach(m=>w.push([m.at,'back',m.name||'Returning player','Uses an email of a suspended or banned account',()=>go(['back'])]))
+  ph.forEach(i=>u.push([i.at,'cam',i.courseName||'A course',`${kindText(i.hole)} from ${i.uploaderName||'a player'}`,()=>go(['photos'])]));cl.forEach(x=>u.push([x.at,'club',x.club,`Wants ${x.newName} as club leader`,()=>go(['clubs'])]))
+  const list=l=>`<div class="list">${l.sort((x,y)=>x[0]-y[0]).slice(0,8).map(x=>line(x[1],x[2],x[3],when(x[0]).replace(/, \d{4}/,''),x[4])).join('')||'<div style="padding:16px">Nothing waiting.</div>'}</div>`,head=(t,k)=>`<h2>${t}${k?`<span class="n">${k}</span>`:''}</h2>`
+  const ready=group(L.checks,x=>x.targetUid).filter(l=>l.length>=3)
+  return`${ready.length&&can('reports')?`<div class="box warn"><b>Time to take action</b><p>These players have 3 or more leniency checks in 7 days.</p><div class="row">${ready.map(l=>btn(l[0].targetName,()=>go(['player',l[0].targetUid,l[0].targetName]),'q')).join('')}</div></div>`:''}
+  <div class="two"><section>${head('Violations',w.length)}<div class="tiles">${can('reports')?tile('rep','Player reports',c.length,['reports']):''}${can('names')?tile('name','Username reports',n.length,['names']):''}${can('photos')?tile('pic','Picture reports',p.length,['pictures']):''}${isAdmin()?tile('ok','Approvals',a.length,['asks']):''}${tile('back','Returning players',b.length,['back'])}${tile('ban','Suspended and banned',0,['out'])}</div>${list(w)}</section>
+  <section>${head('User submissions',u.length)}<div class="tiles">${can('photos')?tile('cam','Course photos',ph.length,['photos']):''}${isAdmin()?tile('club','Club requests',cl.length,['clubs']):''}</div>${list(u)}
+  <h2 style="margin-top:24px">Team</h2><div class="tiles">${tile('per','Find a player',0,['find'])}${tile('chat','Team chat',0,['chat'])}${isAdmin()?tile('team','Team activity',L.flags.filter(f=>!f.reviewed).length,['log']):''}</div></section></div>`},
+reports(){const l=chatReports();return none(l)+l.map(r=>`<div class="box"><div class="big">${esc(r.targetName)}</div>${info({About:subject(r),Reason:r.reason,Recommended:r.recommendation,'Done in chat':r.action,From:r.reporterName,When:when(r.infractionAt||r.createdAt)})}${r.snapshot?`<div class="say">${esc(r.snapshot)}</div>`:''}${r.image?photo(r.image):''}
+  <div class="row">${can('suspend')?btn('Suspend or ban',()=>suspendBox(r.targetUid,r.targetName,aboutOf(r),r.infractionAt||r.createdAt,'',()=>closeReport(r,'actioned').then(()=>'')),'o'):''}${isEvent(r)&&/^(chats\/[^/]+\/)?events\/[^/]+$/.test(r.chatId)?btn('Delete the event',()=>say('Delete this event?',r.chatName,'Delete it',async()=>{await D.deleteDoc(doc(r.chatId));note('event',r.targetUid,r.targetName,`Deleted the ${r.chatName[0].toLowerCase()+r.chatName.slice(1)} by ${r.targetName}`).catch(()=>{});toast('The event is gone. You can still act on the player.')}),'q'):''}${isReal(r)&&can('names')?btn('Take the real name away',()=>say('Take the real name away?',r.chatName,'Take it away',async()=>{await D.deleteDoc(doc('realNames',r.targetUid));note('name',r.targetUid,r.targetName,`Took the real name of ${r.targetName} off their profile`).catch(()=>{});toast('The real name is gone.')}),'q'):''}
+  ${btn('Leniency check',()=>checkBox(r.targetUid,r.targetName,()=>closeReport(r,'checked')),'q')}${btn('Dismiss',async()=>{await closeReport(r,'dismissed');toast('Report dismissed.')},'q')}${player(r.targetUid,r.targetName)}</div></div>`).join('')},
+names(){const l=nameReports();return none(l)+l.map(g=>{const r=g.first,club=r.kind==='club';return`<div class="box"><div class="big">${esc(club?r.chatName:r.targetName)}</div>${info({What:club?'Club name':'Username',Leader:club&&r.targetName,Reason:g.reasons,Details:g.list.map(x=>x.recommendation).filter(Boolean).join(' / '),From:g.from,When:when(r.createdAt)})}
+  <div class="row">${btn('Block this name',()=>say(`Block ${club?r.chatName:r.targetName}?`,club?'The club gets a temporary name until its leader picks a new one. It counts as a violation.':'Nobody can use it again, and the player picks a new one. It counts as a violation.','Block it',async()=>{const w=await takeName(g);await closeAll(g.list,'actioned');toast(w)}),'o')}${can('suspend')?btn('Suspend or ban',()=>suspendBox(r.targetUid,r.targetName,club?'The name of your club':'Your username',r.createdAt,'The name is blocked too.',async()=>{const w=await takeName(g);await closeAll(g.list,'actioned');return w}),'q'):''}${btn('Dismiss',async()=>{await closeAll(g.list,'dismissed');toast('Report dismissed.')},'q')}${player(r.targetUid,r.targetName)}</div></div>`}).join('')},
+pictures(){const l=picReports();return none(l)+l.map(g=>{const r=g.first;return`<div class="box"><div class="big">${esc(g.clubName||r.targetName)}</div>${photo(g.list.map(x=>x.image).find(Boolean),'round')}${info({What:g.club?'Club picture':'Profile picture','Added by':g.club&&r.targetName,Reason:g.reasons,Details:g.list.map(x=>x.recommendation).filter(Boolean).join(' / '),From:g.from,When:when(r.createdAt)})}
+  <div class="row">${btn('Take it away',()=>pictureBox(g),'o')}${can('suspend')?btn('Suspend or ban',()=>suspendBox(r.targetUid,r.targetName,r.chatName,r.createdAt,'Take the picture away first: a suspension leaves it.'),'q'):''}${can('reports')?btn('Leniency check',()=>checkBox(r.targetUid,r.targetName,()=>closeAll(g.list,'checked')),'q'):''}${btn('Dismiss',async()=>{await closeAll(g.list,'dismissed');toast('Report dismissed. The picture stays.')},'q')}${player(r.targetUid,r.targetName)}</div></div>`}).join('')},
+asks(){const l=asks();return none(l)+l.map(a=>{const del=a.kind==='delete',ph=a.kind==='photos';return`<div class="box"><div class="big">${esc(a.targetName)}</div><p><b>${del?'Delete the account':ph?'No new photos '+photoLength(a.level):LABELS[a.level]}</b></p>${info({Reason:a.reason,About:a.about,'Asked by':a.byName,When:when(a.at),Before:plural(a.violations||0,'violation')})}${del?'<p>Deleting needs your password and two confirmations, so approve it in the app.</p>':''}
+  <div class="row">${del?'':btn('Approve',async()=>{if(ph){const was=await one('photoBlocks/'+a.targetUid);await act('photo_more',a.targetUid,a.targetName,`Turned off new photos of ${a.targetName} ${photoLength(a.level)}`,a.reason,a.level,(b,id)=>b.set(doc('photoBlocks',a.targetUid),photoFields(a.targetUid,a.targetName,a.level,a.reason,was,id),{merge:true}));await closeAsk(a,'approved');return toast(`${a.targetName} can't add photos ${photoLength(a.level)}.`)}
+    const t=await restrict(a.targetUid,a.targetName,await one('appRestrictions/'+a.targetUid),a.level,a.reason,a.about,a.infractionAt);await closeAsk(a,'approved');toast(await tellPlayer(a.targetUid,a.targetName,a.level,t,a.reason,a.about,a.infractionAt))},'o')}${btn('Turn down',async()=>{await closeAsk(a,'declined');if(del)note('delete',a.targetUid,a.targetName,'Turned down deleting the account of '+a.targetName).catch(()=>{});toast('Turned down.')},'q')}${player(a.targetUid,a.targetName)}</div></div>`}).join('')},
+back(){return`<p>These accounts use an email that a suspended or banned account used before. Nothing happens to them by itself, and the player isn't told.</p>`+none(L.back)+L.back.map(m=>`<div class="box"><div class="big">${esc(m.name||'...')}</div>${info({'Came in':when(m.at)})}<p><b>Same email as:</b></p>${(m.old||[]).map(o=>`<div class="say"><b>${esc(o.name)}</b>\n${esc(!o.r?'Suspended or banned before':active(o.r)?ends(o.r):o.r.everBanned?'Was banned, the ban was lifted':'Was suspended')}${o.r?.reason?'\nReason: '+esc(o.r.reason):''}</div>`).join('')||'<p>Looking it up...</p>'}
+  <div class="row">${btn('Open this player',()=>go(['player',m.uid,m.name||'Player']))}${m.uid===me.uid?'':btn('I looked at it',async()=>{await D.updateDoc(doc('emailMatches',m.id),{status:'seen',handledBy:me.name,handledAt:now()});note('account',m.uid,m.name||'',`Looked at ${m.name||'a player'}, who uses the email of an account that was suspended or banned`).catch(()=>{});toast('Done.')},'q')}</div></div>`).join('')},
+photos(){const l=L.photos;return none(l)+l.map(i=>`<div class="box"><div class="big">${esc(i.courseName||'A course')}</div>${photo(i.image)}${info({What:kindText(i.hole),From:i.uploaderName,When:when(i.at)})}<div class="row">${btn('Approve',async()=>{await D.updateDoc(doc('courseImages',i.id),{status:'approved',reviewedBy:me.uid});note('photo_ok',i.uid,i.uploaderName||'',`Approved a photo of ${i.courseName}`).catch(()=>{});toast('Approved. Players can see it now.')})}${btn('Turn down',()=>say('Turn down this photo?',"It is deleted, and the player won't see it on the course page.",'Delete it',async()=>{await D.deleteDoc(doc('courseImages',i.id));note('photo_no',i.uid,i.uploaderName||'',`Rejected a photo of ${i.courseName}`).catch(()=>{});toast('Turned down.')}),'q')}${player(i.uid,i.uploaderName||'Player')}</div></div>`).join('')},
+clubs(){const l=L.appeals;const end=async(a,ok)=>{const b=D.writeBatch(db);putLog(b,'club',a.leaderUid,a.leaderName,ok?`Made ${a.newName} the creator of the club ${a.club}, instead of ${a.leaderName}`:`Turned down a new creator for the club ${a.club}`,ok?a.note||'':'');b.update(doc('clubAppeals',a.id),{status:ok?'approved':'declined',handledBy:me.name,doneAt:now()});if(ok)b.update(doc('chats',a.id),{createdBy:a.newUid,admins:D.arrayRemove(a.newUid)});await b.commit();toast(ok?`${a.newName} runs ${a.club} now.`:'Turned down.')}
+  return`<p>These clubs say their leader is absent and ask for a new one. The old leader stays in the club as a member.</p>`+none(l)+l.map(a=>`<div class="box"><div class="big">${esc(a.club)}</div>${info({'Leader now':a.leaderName,'Last in the app':a.last===undefined?'Looking it up...':a.last?when(a.last):'Not known','New leader':a.newName,'Asked by':a.byName,Note:a.note,When:when(a.at)})}<div class="row">${btn('Approve',()=>say(`Make ${a.newName} the leader?`,`${a.newName} runs ${a.club} from now on.`,'Yes, change it',()=>end(a,true)))}${btn('Turn down',()=>end(a,false),'q')}${player(a.leaderUid,a.leaderName)}</div></div>`).join('')},
+async out(){const l=(await all('appRestrictions')).filter(active).sort((a,b)=>b.lastAt-a.lastAt);return none(l,'Nobody is suspended or banned.')+l.map(r=>`<div class="box"><div class="big">${esc(r.name)}</div>${info({Now:ends(r),Reason:r.reason,About:r.about,By:r.byName,Since:when(r.lastAt)})}<div class="row">${can('lift')&&r.id!==me.uid?btn(r.permanent?'Lift the ban':'End it early',()=>say(r.permanent?`Lift the ban on ${r.name}?`:`End ${r.name}'s suspension?`,'They can use the app again right away, and the violation is taken back.','Yes, end it',async()=>{await lift(r);toast('Done.');draw()}),'o'):''}${player(r.id,r.name)}</div></div>`).join('')},
+find(){setTimeout(()=>$('#q')?.focus(),50);return`<label for="q">Username or email</label><input id="q" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row">${btn('Search',async()=>{const t=$('#q').value.trim();if(t.length<2)return toast('Type at least 2 letters.');const l=t.includes('@')?await all('users',D.where('emailHash','==',await sha(t)),D.limit(1)):await all('users',D.orderBy('displayName'),D.startAt(t),D.endAt(t+'\uf8ff'),D.limit(50));$('#res').innerHTML=l.map(p=>line('per',p.displayName||'No username',p.homeArea||'','',()=>go(['player',p.id,p.displayName||'Player']))).join('')||'<div style="padding:16px">Nobody found. Usernames are searched from the first letter, with the same capitals.</div>'})}</div><div class="list" id="res"></div>`},
+async player(uid,name){const[p,mail,r,v,reps,checks,acts,shared]=await Promise.all([one('users/'+uid).catch(()=>null),mailOf(uid),one('appRestrictions/'+uid),violations(uid),all('playerReports',D.where('targetUid','==',uid)),all('leniencyChecks',D.where('targetUid','==',uid)),all('staffLog',D.where('targetUid','==',uid)),sharedWith(uid).catch(()=>[])])
+  const n=p?.displayName||name,mine=uid===me.uid,on=checks.filter(c=>!c.reversed&&c.at>now()-7*DAY),by=(a,b)=>(b.at||b.createdAt)-(a.at||a.createdAt)
+  return`<div class="box"><div class="big">${esc(n)}</div>${info({Email:mail||'None on file',Hometown:p?.homeArea,'Home course':p?.homeCourseName,Level:p?.skillLevel,Violations:String(v)})}${active(r)?`<div class="say"><b>${esc(ends(r))}</b>${r.reason?'\n'+esc(r.reason):''}</div>`:''}${shared.map(o=>`<div class="say"><b>Same email as ${esc(o.name)}</b>\n${esc(o.r&&active(o.r)?ends(o.r):'Suspended or banned before')}</div>`).join('')}
+  <div class="row">${mine?'':(can('suspend')?btn('Suspend or ban',()=>suspendBox(uid,n,'Your profile',now(),''),'o'):'')+(can('names')&&p?.displayName?btn('Block username',()=>say(`Block the name ${n}?`,'Nobody can use it again, and this player picks a new one. It counts as a violation.','Block name',async t=>{await blockName(n,t,uid);toast(`${n} is blocked.`);draw()},'Reason'),'q'):'')+(can('reports')?btn('Leniency check',()=>checkBox(uid,n,draw),'q'):'')}</div></div>
+  <h3>Leniency checks (${on.length} of 3)</h3>${on.map(c=>`<div class="box">${esc(c.reason)}<small>By ${esc(c.byName)}, ${when(c.at)}</small></div>`).join('')||'<p>None right now.</p>'}
+  <h3>Reports</h3>${reps.sort(by).slice(0,40).map(x=>`<div class="box"><b>${esc(subject(x))}</b><br>${esc(x.reason)}<small>From ${esc(x.reporterName)}, ${when(x.createdAt)}. ${{open:'Waiting',dismissed:'Dismissed',checked:'Leniency check given'}[x.status]||'Action taken'}${x.handledBy?' by '+esc(x.handledBy):''}</small></div>`).join('')||'<p>None.</p>'}
+  <h3>Past actions</h3>${acts.filter(a=>a.kind!=='dismiss').sort(by).slice(0,40).map(actCard).join('')||'<p>None.</p>'}`},
+async log(){const l=(await all('staffLog',D.where('at','>',now()-30*DAY),D.orderBy('at','desc'),D.limit(100)));return L.flags.filter(f=>!f.reviewed).map(f=>`<div class="box warn"><b>${esc(f.name)} made ${f.count} suspensions and bans in an hour</b><small>${when(f.at)}</small><div class="row">${btn('Reviewed',async()=>{await D.updateDoc(doc('staffFlags',f.id),{reviewed:true,reviewedBy:me.name})},'q')}</div></div>`).join('')+'<p>The last 30 days, newest first, up to 100 lines.</p>'+l.map(actCard).join('')},
+chat(){const r=D.query(col('staffRooms/team/messages'),D.orderBy('at','desc'),D.limit(80));leave=D.onSnapshot(r,s=>{const m=$('#msgs');if(!m)return;m.innerHTML=rows(s).reverse().map(t=>`<div class="msg ${t.uid===me.uid?'me':''}"><b>${esc(t.name)}</b> <small style="display:inline">${when(t.at)}</small>\n${t.gone?'<i>Message deleted</i>':esc(t.text)}</div>`).join('')||'<p>No messages yet.</p>';m.scrollTop=m.scrollHeight},x=>toast(trouble(x)))
+  return`<div id="msgs" style="max-height:60dvh;overflow:auto"></div><label for="t">Message to the whole team</label><textarea id="t" rows="2" maxlength="1000"></textarea><div class="row">${btn('Send',async()=>{const t=$('#t').value.trim();if(!t)return;const at=now(),b=D.writeBatch(db);b.set(D.doc(col('staffRooms/team/messages')),{uid:me.uid,name:me.name,role:me.role,text:t,at,gone:''});b.set(doc('staffRooms/team'),{lastText:t.slice(0,80),lastName:me.name,lastUid:me.uid,lastAt:at},{merge:true});await b.commit();$('#t').value=''})}</div>`}}
+const actCard=a=>`<div class="box"><b>${esc(a.text)}</b>${a.reason?'<br>'+esc(a.reason):''}<small>${esc(a.byName)}${a.byRole&&a.byRole!==a.byName.toLowerCase()?', '+esc(a.byRole):''}, ${when(a.at)}${a.undone?'. Undone by '+esc(a.undoneBy):''}</small></div>`
+const none=(l,t='Nothing to review. You\'re all caught up.')=>l.length?'':`<div class="box">${t}</div>`
+const TITLE={home:'Disc Friend Finder team',reports:'Player reports',names:'Username reports',pictures:'Picture reports',asks:'Approvals',back:'Returning players',out:'Suspended and banned',photos:'Course photos',clubs:'Club requests',find:'Find a player',player:'Player',log:'Team activity',chat:'Team chat'}
+const LIVE=['home','reports','names','pictures','asks','back','photos','clubs']
+let leave=null,turn=0
+function go(p){past.push(page);page=p;draw(true);scrollTo(0,0)}
+async function draw(fresh){if(!me)return;const t=++turn,[k,...a]=page;leave?.();leave=null
+  $('#top').innerHTML=(k==='home'?'':`<button ${on(()=>{page=past.pop()||['home'];draw(true)})}>Back</button>`)+`<b>${TITLE[k]}</b><span class="tag ${me.role}">${me.role[0].toUpperCase()+me.role.slice(1)}</span>${k==='home'?`<button ${on(()=>A.signOut(auth))}>Sign out</button>`:''}`
+  if(fresh&&!LIVE.includes(k))$('#main').innerHTML='<p>Loading...</p>'
+  let h;building++;try{h=await PAGES[k](...a)}catch(x){console.warn(x);h=`<div class="box">${trouble(x)}</div>`}finally{building--}
+  if(t!==turn)return;$('#main').innerHTML=k==='home'?h:`<div class="narrow">${h}</div>`;sweep()}
+let soon;const live=()=>{clearTimeout(soon);soon=setTimeout(()=>{if(LIVE.includes(page[0])||page[0]==='log')draw()},80)}
+
+// ---------- Signing in ----------
+function gate(title,text,html=''){me=null;$('#top').innerHTML='<b>Disc Friend Finder team</b>';$('#main').innerHTML=`<div class="narrow"><div class="box" style="margin-top:20px"><div class="big">${title}</div><p>${text}</p>${html}</div></div>`;sweep()}
+const out=()=>btn('Sign out',()=>A.signOut(auth),'q')
+const WRONG={'auth/invalid-credential':"That email and password don't match.",'auth/invalid-email':'Check the email address.','auth/too-many-requests':'Too many tries. Wait a few minutes.','auth/network-request-failed':'No connection. Try again.','auth/unauthorized-domain':'This web address has to be added in Firebase first.'}
+function signIn(){gate('Sign in','Use your team account. Players use the app.',`<form id="f"><label for="m">Email</label><input id="m" type="email" autocomplete="username" required><label for="w">Password</label><input id="w" type="password" autocomplete="current-password" required><div class="row"><button class="btn" id="go">Sign in</button></div></form>`)
+  $('#f').onsubmit=async e=>{e.preventDefault();$('#go').disabled=true;try{await A.signInWithEmailAndPassword(auth,$('#m').value.trim(),$('#w').value)}catch(x){toast(WRONG[x.code]||"Couldn't sign in. Try again.");if($('#go'))$('#go').disabled=false}}}
+function again(){stop();gate('Type your password again','Moderators do this every 12 hours.',`<form id="f"><label for="w">Password</label><input id="w" type="password" autocomplete="current-password" required><div class="row"><button class="btn" id="go">Continue</button>${out()}</div></form>`)
+  $('#f').onsubmit=async e=>{e.preventDefault();$('#go').disabled=true;try{await A.reauthenticateWithCredential(user,A.EmailAuthProvider.credential(user.email,$('#w').value));await user.getIdToken(true);start()}catch(x){toast(WRONG[x.code]||"That didn't work.");if($('#go'))$('#go').disabled=false}}}
+const stop=()=>{regs.forEach(f=>f());regs=[];leave?.();leave=null;if(dlg.open)shut()}
+const old=async()=>me?.role==='moderator'&&now()-Date.parse((await user.getIdTokenResult()).authTime)>11.5*HOUR
+async function start(){stop();page=['home'];past=[];const u=user;gate('One moment','Looking up your account...')
+  if(!u.emailVerified)return gate('Confirm your email','Tap Send email, open the message and tap its link. Then come back and tap I did it.',`<div class="row">${btn('Send email',async()=>{await A.sendEmailVerification(u);toast('Sent. It can take a minute.')})}${btn('I did it',async()=>{await u.reload();if(!auth.currentUser.emailVerified)return toast('Not confirmed yet.');await u.getIdToken(true);start()},'q')}${out()}</div>`)
+  let s;try{s=await one('staff/'+u.uid)}catch(x){return gate("Couldn't open your account",trouble(x),`<div class="row">${btn('Try again',start)}${out()}</div>`)}
+  if(!s)return gate("This account isn't on the team",'Only the Founder, admins and moderators can use this page. If you were invited, accept the invite in the app first.',`<div class="row">${out()}</div>`)
+  const works=s.status==='active'||(s.status==='suspended'&&s.until>0&&s.until<=now());if(!works)return gate('Your duties are turned off',esc(s.reason||'Ask the Founder.'),`<div class="row">${out()}</div>`)
+  me={uid:u.uid,role:s.role,name:s.name||'Team',powers:Array.isArray(s.powers)?s.powers:[],maxLevel:s.maxLevel??-1};if(await old())return again()
+  const w=D.where,hear=(k,q,f)=>regs.push(D.onSnapshot(q,x=>{L[k]=f?f(rows(x)):rows(x);live()},x=>console.warn(k,x))),q=(p,...c)=>D.query(col(p),...c);for(const k in L)L[k]=[]
+  // Taken off the team, or other powers, while this page is open
+  let first=true;regs.push(D.onSnapshot(doc('staff',u.uid),()=>{if(first)first=false;else start()},()=>{}))
+  hear('reports',q('playerReports',w('status','==','open')),l=>l.filter(r=>r.targetUid!==u.uid).sort((a,b)=>a.createdAt-b.createdAt))
+  hear('checks',q('leniencyChecks',w('at','>',now()-7*DAY)),l=>l.filter(c=>!c.reversed));if(can('photos'))hear('photos',q('courseImages',w('status','==','pending')),l=>l.sort((a,b)=>a.at-b.at))
+  hear('back',q('emailMatches',w('status','==','open')),l=>{const o=L.back;l.forEach(m=>{const x=o.find(y=>y.id===m.id);if(x?.old)return Object.assign(m,{name:x.name,old:x.old});Promise.all([one('users/'+m.uid).catch(()=>null),sharedWith(m.uid).catch(()=>[])]).then(([p,s])=>{m.name=p?.displayName||'No username yet';m.old=s;live()})});return l})
+  if(isAdmin()){hear('asks',q('staffApprovals',w('status','==','open')));hear('flags',founder()?q('staffFlags'):q('staffFlags',w('role','==','moderator')))
+    hear('appeals',q('clubAppeals',w('status','==','open')),l=>{l.forEach(a=>one('users/'+a.leaderUid).then(p=>{a.last=p?.lastActive||0;live()}).catch(()=>{a.last=0}));return l});flush().catch(()=>{})}
+  draw(true)}
+async function flush(){const s=await setup();if(!s)return;for(const m of await all('mailQueue',D.limit(20))){await D.deleteDoc(doc('mailQueue',m.id));const x={to:m.to,subject:m.subject,text:m.text,html:m.html};let ok=false;try{ok=await sendMail(s,x)}catch(e){}if(!ok){await D.addDoc(col('mailQueue'),{...x,byUid:me.uid,at:now()});return}}}
+setInterval(async()=>{if(me&&await old())again()},MIN)
+
+if(!window.TEAM_CONFIG)gate('Almost ready','This page still needs the Firebase settings of the app.')
+else try{
+  const[I,a,d]=await Promise.all([import(S+'firebase-app.js'),import(S+'firebase-auth.js'),import(S+'firebase-firestore.js')]);A=a;D=d
+  const app=I.initializeApp(window.TEAM_CONFIG);auth=A.initializeAuth(app,{persistence:A.browserSessionPersistence});db=D.getFirestore(app)
+  A.onAuthStateChanged(auth,u=>{user=u;if(u)start();else{stop();signIn()}})
+}catch(x){console.warn(x);gate("Couldn't load",'Check your connection and open the page again.')}
+</script></body></html>
